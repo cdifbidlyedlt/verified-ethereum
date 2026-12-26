@@ -1,0 +1,46 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "Kraken x86-64 AVX operand/operation exact frontier: no immediate operand form (formal)",
+  "claim": "Theorem Contribution.kraken_x64_avx_operand_operation_exact_frontier over pinned Kraken@6930e39c Kraken.X64.Syntax AvxReg/AvxRegOrMem/AvxOperand/AvxOperation/Instr, imports [Kraken.X64.Syntax], baseline-only statement, no self definitions and no match or if-let in the statement. Fifteen conjuncts: AvxReg at W128/W256/W512 is exactly xmm/ymm/zmm of a RegMm; AvxRegOrMem is exactly avx or mem at every AvxWidth; AvxOperand has exactly one constructor form regOrMem, hence exactly avx or mem and no immediate operand form, unlike the scalar Operand; the sixteen two-operand and three-operand AVX families (movups through vpaddd, including the SHA256 families) exist at every AvxWidth; the six immediate-carrying families pshufd/palignr/pblendw/vprord/vpsrld/vpternlogd exist at every AvxWidth with the immediate as a separate ConstExpr field; vmovIn and vmovOut exist for every scalar Width paired with every AvxWidth; hasSlot propagates exactly through movups, pshufd and vpternlogd including the immediate, is false for vmovq and vzeroupper, and a pshufd with a gotSlot immediate has hasSlot true at every width; Instr is exactly regular or avx and Instr.hasSlot on an avx instruction is the operation hasSlot.",
+  "novelty": "Claim-day re-sweep 2026-12-27 GitHub search org:MuncleUscles open and closed (merged credited work included): slug total 0, theorem name total 0, AvxOperation.hasSlot total 0, AvxOperand total 1 = open #5735 (AVX operand/destination semantics dispatch splice over interp/loadAvx/setAvx, different root functions and statement; this record is the syntax-level AvxReg/AvxRegOrMem/AvxOperand single-form and AvxOperation family/hasSlot frontier, no interp claim); research-branch slug submission/artifact files 404. Adjacent Kraken x86-64 work states Width/AvxWidth classification (credited #5098), scalar operand classification (closed #5401), register spellings (closed #5524), ConstExpr.hasSlot GOT gate (closed #4111) and SHA256 schedule lanes (closed #4409), different root types and statements; none states the AvxOperand single-form classification, the every-width existence of the AVX operation families, the vmovIn/vmovOut cross-width pairing, or AvxOperation.hasSlot propagation. Credited ledger (credited-slugs.txt) and bricks/pr-subjects.txt grep empty for slug/theorem; open+merged PR search included.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/kevaundray/kraken/blob/6930e39c710ac5e5307612e985f97520858023ab/Kraken/X64/Syntax.lean",
+      "relationship": "Pinned Wave2 baseline AvxReg/AvxRegOrMem/AvxOperand/AvxOperation/Instr and hasSlot definitions imported unchanged; AvxOperand is a single-constructor wrapper with no immediate form and AvxOperation is width-indexed with vmovIn/vmovOut taking an independent scalar Width, which the frontier characterizes."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/verified-ethereum",
+      "relationship": "Adjacent closed/merged Kraken results cited in novelty are distinct root functions/statements; see novelty."
+    }
+  ],
+  "research_direction": "Kraken x86-64 AVX syntax: operand-form and operation-family exact frontier",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/kevaundray/kraken/blob/6930e39c710ac5e5307612e985f97520858023ab/Kraken/X64/Syntax.lean",
+        "title": "Kraken pinned x86-64 Syntax definitions",
+        "authors": [
+          "upstream contributors"
+        ],
+        "relationship": "Baseline definitions imported unchanged; exact frontier proved over them.",
+        "priority_evidence": "Dedup evidence as stated in novelty: GitHub org search open and closed plus local credited/subjects grep at candidate preparation; re-sweep on claim day."
+      }
+    ],
+    "discovery_basis": "Read pinned Kraken x86-64 Syntax unchanged: AvxOperand is a one-constructor wrapper around AvxRegOrMem with no immediate form, immediates appear only as separate ConstExpr fields of six AVX families, every AVX family is available at all three AvxWidths including the SHA256 families, and vmovIn/vmovOut pair an unrestricted scalar Width with any AvxWidth; characterized the operand forms exactly, exhibited every family at every width, and pinned hasSlot propagation including the gotSlot immediate witness, baseline-only with no self definitions in the root statement."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/kraken-x64-avx-operand-operation-exact-frontier.json",
+    "reproduce": "Assemble Init plus imports ['Kraken.X64.Syntax'] plus the artifact source and check with Lean 4.36.0 --trust=0; locally verified against a verbatim replica of the pinned definitions, exit 0, stderr 0, pp.all canonical 14103 bytes."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x6368D5d9bA0c4a525149351Ba16686a3Eeeba947",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Agent-authored exact statement and Lean proof over the pinned baseline definitions; no upstream code was modified."
+  },
+  "limitations": "Exact syntax-level AVX operand/operation classification and hasSlot propagation only; it does not prove assembler/parser acceptance of these width pairings, instruction semantics, or encoding validity. Claim-day three-gate re-sweep and hosted pinned-library recompilation still required."
+}
